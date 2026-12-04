@@ -65,7 +65,7 @@ railway init
 # Set environment variables (from your .env file)
 railway variables set LLM_PROVIDER=groq
 railway variables set GROQ_API_KEY=your_key_here
-railway variables set GROQ_MODEL=llama-3.3-70b-versatile
+railway variables set GROQ_MODEL=openai/gpt-oss-120b
 railway variables set VECTOR_DB_PATH=/data/chroma
 
 # Deploy
@@ -143,7 +143,7 @@ gcloud run deploy ai-assistant \
   --platform managed \
   --region us-central1 \
   --port 8000 \
-  --set-env-vars LLM_PROVIDER=groq,GROQ_MODEL=llama-3.3-70b-versatile \
+  --set-env-vars LLM_PROVIDER=groq,GROQ_MODEL=openai/gpt-oss-120b \
   --set-secrets GROQ_API_KEY=groq-api-key:latest \
   --allow-unauthenticated
 ```
@@ -173,7 +173,7 @@ az containerapp create \
   --image your-registry-name.azurecr.io/ai-assistant:latest \
   --target-port 8000 \
   --ingress external \
-  --env-vars LLM_PROVIDER=groq GROQ_MODEL=llama-3.3-70b-versatile \
+  --env-vars LLM_PROVIDER=groq GROQ_MODEL=openai/gpt-oss-120b \
   --secrets groq-api-key=secretref:your-key-vault-secret
 ```
 
@@ -198,7 +198,7 @@ Add an Azure File Share volume for persistent storage.
 ```bash
 LLM_PROVIDER=groq                      # or openai, anthropic, ollama, etc.
 GROQ_API_KEY=gsk_...                   # your provider API key
-GROQ_MODEL=llama-3.3-70b-versatile    # model name for your provider
+GROQ_MODEL=openai/gpt-oss-120b    # model name for your provider
 VECTOR_DB_PATH=/data/chroma            # must point to your persistent volume mount
 ```
 

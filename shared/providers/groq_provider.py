@@ -1,6 +1,6 @@
 """
 Provider implementation for Groq — an inference company (not a model company)
-that runs open-weight models (Llama, Mixtral, Gemma) on custom LPU hardware
+that runs open-weight models (GPT-OSS, Qwen, Whisper) on custom LPU hardware
 for very fast, low-cost inference.
 
 WHY GROQ FOR THIS COURSE:
@@ -14,12 +14,9 @@ WHY GROQ FOR THIS COURSE:
   translation layer — tool calling, JSON mode, and streaming all work identically.
 
 RECOMMENDED GROQ MODELS:
-  - llama-3.3-70b-versatile  → best quality + strong tool calling (Features 7-9)
-  - llama-3.1-8b-instant     → fastest + cheapest, ideal for chat/RAG (Features 1-6)
-                                and voice pipeline (Feature 10)
-  - mixtral-8x7b-32768       → 32K context window, best for long documents and
-                                extended conversation history (Feature 3 long sessions)
-  - gemma2-9b-it             → Google's Gemma 2, well-rounded, good structured output
+  - openai/gpt-oss-120b      → best quality + strong tool calling (Features 7-9)
+  - openai/gpt-oss-20b       → faster + cheaper, for chat/RAG (Features 1-6)
+                               and voice pipeline (Feature 10)
   - whisper-large-v3         → STT model for Feature 10 voice transcription
 
 Get a free API key at: console.groq.com (no credit card required)
@@ -27,7 +24,7 @@ Get a free API key at: console.groq.com (no credit card required)
 To use this provider, set in .env:
   LLM_PROVIDER=groq
   GROQ_API_KEY=your_key_here
-  GROQ_MODEL=llama-3.3-70b-versatile   # or any model above
+  GROQ_MODEL=openai/gpt-oss-120b   # or any model above
 """
 from typing import Optional, List
 
