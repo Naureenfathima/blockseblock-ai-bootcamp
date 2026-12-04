@@ -55,17 +55,15 @@ Groq runs open-weight models (Llama, Mistral, Gemma) on custom LPU hardware — 
 ```
 LLM_PROVIDER=groq
 GROQ_API_KEY=gsk_your-key-here
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 **Groq model recommendations:**
 
 | Model | Best for | Speed |
 |-------|----------|-------|
-| `llama-3.3-70b-versatile` | Best quality, agents (F7-9) | Fast |
-| `llama-3.1-8b-instant` | Chat/RAG (F1-6), voice latency (F10) | Very fast |
-| `mixtral-8x7b-32768` | Long documents, extended history (F3) | Fast |
-| `gemma2-9b-it` | Structured output (F2) | Fast |
+| `openai/gpt-oss-120b` | Best quality, agents (F7-9) | Fast |
+| `openai/gpt-oss-20b` | Chat/RAG (F1-6), voice latency (F10) | Very fast |
 
 For Feature 10 voice (STT), Groq also works as the voice provider:
 

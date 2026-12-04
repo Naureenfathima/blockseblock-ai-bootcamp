@@ -191,7 +191,8 @@ async def chat(request: ChatRequest) -> ChatResponse:
 
 
 _STRUCTURED_SYSTEM_PROMPT = """You are a helpful AI assistant for [YOUR_DOMAIN].
-Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}"""
+Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}
+"intent" must be exactly one of: general_question, domain_question, action_request, unclear."""
 
 
 def _parse_structured(raw_text: str) -> StructuredResponse:

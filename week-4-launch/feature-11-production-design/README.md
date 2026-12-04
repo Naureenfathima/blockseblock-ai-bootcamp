@@ -85,7 +85,7 @@ Rate limiting is added to the highest-traffic endpoints:
 ```python
 @app.post("/api/chat")
 @limiter.limit("60/minute")          # per IP address
-async def chat(http_request: Request, request: ChatRequest):
+async def chat(request: Request, body: ChatRequest):
     ...
 ```
 

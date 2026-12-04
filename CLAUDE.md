@@ -71,8 +71,8 @@ Multi-tenancy (`ENABLE_MULTI_TENANT`, `X-Tenant-ID` header) requires every store
 
 ## Known issues
 
-- In features 11 and 12, the rate-limited endpoints (`/api/chat`, `/api/chat/structured`, `.../agent/run`) return 500: `slowapi` requires the Starlette request parameter to be named `request`, but it is `http_request` and `request` is the body model.
-- `llama-3.3-70b-versatile`, still the default in `config.py` and the CI workflow, returned 404 model-not-found from Groq in December 2026. `.env.example` uses `openai/gpt-oss-120b`, which answers in the app, but `tests/test_groq_live.py` fails with it (empty content and a JSON-mode 400).
+- The agent (`shared/agent.py`) makes its second LLM call without tools. If the model asks for another tool there, Groq returns 400 `Tool choice is none, but model called a tool` and `.../agent/run` fails with 500. This is intermittent with `openai/gpt-oss-120b`.
+- slowapi requires the Starlette request parameter of a rate-limited endpoint to be named `request`; name the body model `body`.
 
 - `feature-12-ship-it/tests/run_eval_ci.py` uses `parents[4]`, one level above the repo root, so running it as a script fails to import `shared`. It also reads `report.results` and `failure_reasons`, while `EvalReport` provides `cases` and `checks_failed`.
 - `shared/eval_harness.py` reads `classification["intent"]`, which `classify_query` does not return.

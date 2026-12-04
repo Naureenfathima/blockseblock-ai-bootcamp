@@ -53,7 +53,7 @@ async def test_basic_chat() -> bool:
                 {"role": "user", "content": "Reply with exactly three words."},
             ],
             temperature=0.0,
-            max_tokens=20,
+            max_tokens=1000,
         )
     except Exception as e:
         print(f"  FAILED: {e}")
@@ -92,7 +92,7 @@ async def test_json_mode() -> bool:
                 {"role": "user", "content": "What is the capital of France?"},
             ],
             temperature=0.0,
-            max_tokens=100,
+            max_tokens=1000,
             response_format={"type": "json_object"},
         )
     except Exception as e:
@@ -134,7 +134,7 @@ async def test_call_llm_interface() -> bool:
         result = await call_llm(
             messages=[{"role": "user", "content": "Say 'hello' in one word."}],
             temperature=0.0,
-            max_tokens=10,
+            max_tokens=1000,
         )
     except Exception as e:
         print(f"  FAILED: {e}")
@@ -169,7 +169,7 @@ async def main() -> None:
         print("  • Check GROQ_API_KEY in .env is correct (starts with gsk_)")
         print("  • Key is at https://console.groq.com/keys")
         print("\nIf you see 404 / model not found:")
-        print("  • Check GROQ_MODEL in .env — try: llama-3.1-8b-instant")
+        print("  • Check GROQ_MODEL in .env — try: openai/gpt-oss-20b")
         print("  • Available models: https://console.groq.com/docs/models")
         sys.exit(1)
     else:

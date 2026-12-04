@@ -138,12 +138,12 @@ app = FastAPI(
 # app.state.limiter = limiter
 # app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 #
-# Then add `http_request: Request` as the first parameter of the endpoints
+# Then add `request: Request` (slowapi requires that name) as the first parameter of the endpoints
 # you want to rate-limit and decorate them:
 #
 #   @app.post("/api/chat")
 #   @limiter.limit("60/minute")
-#   async def chat(http_request: Request, request: ChatRequest) -> ChatResponse:
+#   async def chat(request: Request, body: ChatRequest) -> ChatResponse:
 # =============================================================================
 
 
@@ -219,7 +219,8 @@ async def chat(request: ChatRequest) -> ChatResponse:
 
 
 _STRUCTURED_SYSTEM_PROMPT = """You are a helpful AI assistant for [YOUR_DOMAIN].
-Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}"""
+Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}
+"intent" must be exactly one of: general_question, domain_question, action_request, unclear."""
 
 
 def _parse_structured(raw_text: str) -> StructuredResponse:

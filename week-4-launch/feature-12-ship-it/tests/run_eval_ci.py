@@ -16,7 +16,7 @@ Usage:
 Environment variables required:
     LLM_PROVIDER   — e.g. groq
     GROQ_API_KEY   — your Groq API key (set as a GitHub secret)
-    GROQ_MODEL     — e.g. llama-3.3-70b-versatile
+    GROQ_MODEL     — e.g. openai/gpt-oss-120b
     VECTOR_DB_PATH — path for Chroma to store its data (e.g. /tmp/ci-chroma)
 """
 import asyncio

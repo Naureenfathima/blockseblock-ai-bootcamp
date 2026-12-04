@@ -181,17 +181,18 @@ class MultimodalChatResponse(BaseModel):
 
 @app.post("/api/chat", response_model=ChatResponse, tags=["F1 · Hello AI"])
 @_rl("60/minute")
-async def chat(http_request: Request, request: ChatRequest) -> ChatResponse:
+async def chat(request: Request, body: ChatRequest) -> ChatResponse:
     messages = [
         {"role": "system", "content": "You are a helpful AI assistant for [YOUR_DOMAIN]. Answer clearly and concisely."},
-        {"role": "user", "content": request.message},
+        {"role": "user", "content": body.message},
     ]
     result = await call_llm(messages)
     return ChatResponse(response=result.content or "")
 
 
 _STRUCTURED_SYSTEM_PROMPT = """You are a helpful AI assistant for [YOUR_DOMAIN].
-Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}"""
+Respond ONLY with JSON: {"intent": "...", "answer": "...", "confidence": 0.0, "sources_needed": false}
+"intent" must be exactly one of: general_question, domain_question, action_request, unclear."""
 
 
 def _parse_structured(raw_text: str) -> StructuredResponse:
@@ -203,9 +204,9 @@ def _parse_structured(raw_text: str) -> StructuredResponse:
 
 @app.post("/api/chat/structured", response_model=StructuredResponse, tags=["F2 · Prompt Mastery"])
 @_rl("60/minute")
-async def chat_structured(http_request: Request, request: ChatRequest) -> StructuredResponse:
+async def chat_structured(request: Request, body: ChatRequest) -> StructuredResponse:
     result = await call_llm(
-        [{"role": "system", "content": _STRUCTURED_SYSTEM_PROMPT}, {"role": "user", "content": request.message}],
+        [{"role": "system", "content": _STRUCTURED_SYSTEM_PROMPT}, {"role": "user", "content": body.message}],
         temperature=0.3, response_format={"type": "json_object"},
     )
     return _parse_structured(result.content or "")
@@ -393,11 +394,11 @@ async def retrieval_memory_recent(limit: int = 20, tenant_id: str = Depends(get_
 
 @app.post("/api/sessions/{session_id}/agent/run", tags=["F7 · First Agent"])
 @_rl("30/minute")
-async def agent_run(http_request: Request, session_id: str, request: AgentRequest, tenant_id: str = Depends(get_tenant_id)) -> dict:
+async def agent_run(request: Request, session_id: str, body: AgentRequest, tenant_id: str = Depends(get_tenant_id)) -> dict:
     session = get_session(session_id, tenant_id=tenant_id)
     if session is None:
         raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found.")
-    return await run_agent_with_mcp(message=request.message, session_id=session_id, tenant_id=tenant_id)
+    return await run_agent_with_mcp(message=body.message, session_id=session_id, tenant_id=tenant_id)
 
 
 @app.post("/api/agent/plan", tags=["F8 · Multi-Step Agent"])
