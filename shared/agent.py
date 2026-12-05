@@ -67,7 +67,7 @@ from shared.tools import (
 TOOLS_REGISTRY: dict[str, tuple[Any, dict]] = {
     "check_availability": (check_availability, CHECK_AVAILABILITY_SCHEMA),
     "create_ticket":      (create_ticket, CREATE_TICKET_SCHEMA),
-    "lookup_info":        (lookup_info, LOOKUP_INFO_SCHEMA),
+    "lookuptopic":        (lookup_info, LOOKUP_INFO_SCHEMA),
 }
 
 # Extract just the schemas for the LLM call (TOOLS_REGISTRY holds both fn + schema).

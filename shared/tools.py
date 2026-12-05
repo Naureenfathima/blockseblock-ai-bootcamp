@@ -233,7 +233,7 @@ def lookup_info(topic: str) -> dict:
 LOOKUP_INFO_SCHEMA = {
     "type": "function",
     "function": {
-        "name": "lookup_info",
+        "name": "lookuptopic",
         "description": (
             "Look up factual information about the organization — such as business hours, "
             "pricing plans, refund and cancellation policies, shipping times, or contact details. "
